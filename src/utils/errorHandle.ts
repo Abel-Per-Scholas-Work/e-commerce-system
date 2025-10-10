@@ -3,7 +3,6 @@ export default class ErrorHandling extends Error {
 		super();
 		this.name = "ErrorHandling";
 	}
-
 	error400() {
 		// return (this.message = "This URL does not exist");
 		console.error("This URL does not exist");

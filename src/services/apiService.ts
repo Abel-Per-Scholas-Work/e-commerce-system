@@ -1,6 +1,7 @@
 import ErrorHandling from "../utils/errorHandle";
+import Product from "../models/Product";
 
-export default async function fetchProduct(): Promise<unknown> {
+export default async function fetchProduct(): Promise<Product[] | undefined> {
 	try {
 		const res = await fetch("https://dummyjson.com/products");
 		console.log(res);

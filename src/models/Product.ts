@@ -1,5 +1,5 @@
 export default class Product {
-	private id: number;
+	id: number;
 	title: string;
 	description: string;
 	category: string;
