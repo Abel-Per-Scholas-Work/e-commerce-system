@@ -24,8 +24,7 @@ export default class Product {
 
 	displayDetails() {
 		console.log(
-			"Product detaits: \n",
-			this.id,
+			"Product details: \n",
 			this.title,
 			this.description,
 			this.category,
