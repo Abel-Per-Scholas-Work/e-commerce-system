@@ -26,4 +26,25 @@ fetchedProducts?.forEach((item) => {
 	products.push(product);
 });
 
-// console.log("This is all I got", products);
+console.log("Products: \n", products);
+console.log(
+	`This is a product name ${products[0].title} with cost ${
+		products[0].price
+	}, it discounted at ${calculateDiscount(
+		products[0]
+	)} and taxed at ${calculateTax(products[0])}`
+);
+console.log(
+	`This is a product name ${products[9].title} with cost ${
+		products[9].price
+	}, it discounted at ${calculateDiscount(
+		products[9]
+	)} and taxed at ${calculateTax(products[9])}`
+);
+console.log(
+	`This is a product name ${products[17].title} with cost ${
+		products[17].price
+	}, it discounted at ${calculateDiscount(
+		products[17]
+	)} and taxed at ${calculateTax(products[17])}`
+);
