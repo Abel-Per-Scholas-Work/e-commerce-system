@@ -1,21 +1,20 @@
-import ErrorHandling from "../utils/errorHandle";
+import { handleAPIError, APIError } from "../utils/errorHandle";
 import Product from "../models/Product";
 
 export default async function fetchProduct(): Promise<Product[] | undefined> {
 	try {
 		const res = await fetch("https://dummyjson.com/products");
-		console.log(res);
-		if (res.ok) {
-			const data = await res.json();
-			return data.products;
-		} else if (res.status >= 400 && res.status <= 499) {
-			throw new ErrorHandling().error400();
-		} else if (res.status >= 500 && res.status <= 599) {
-			throw new ErrorHandling().error500();
-		} else {
-			throw new ErrorHandling().dataError();
+		// check if response is NOT ok, then throw and API Error
+		if (!res.ok) {
+			throw new APIError("Error fetching data from API.", res.status);
 		}
-	} catch (e) {
-		console.error(e);
+
+		// parse the data and return it
+		const data = await res.json();
+		// console.log('DATA: ', data);
+
+		return data.products;
+	} catch (error: APIError | any) {
+		handleAPIError(error);
 	}
 }

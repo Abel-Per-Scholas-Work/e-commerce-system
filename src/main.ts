@@ -26,4 +26,4 @@ fetchedProducts?.forEach((item) => {
 	products.push(product);
 });
 
-console.log("This is all I got", products);
+// console.log("This is all I got", products);
